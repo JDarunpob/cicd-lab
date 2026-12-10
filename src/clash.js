@@ -4,7 +4,7 @@
 function hasClash(a, b) {
   return a.room === b.room &&
     a.day === b.day &&
-    a.start <= b.end &&
+    a.start < b.end &&
     b.start > a.end;
 }
 
