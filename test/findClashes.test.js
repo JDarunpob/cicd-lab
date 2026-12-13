@@ -1,7 +1,25 @@
-Write a Node 20 CommonJS module src/findClashes.js that exports findClashes(sessions).
-It uses hasClash(a, b) from ./clash and returns every pair of sessions that clash.
-Also write test/findClashes.test.js with node:test, one test per acceptance criterion:
-1. No sessions -> empty list
-2. Two overlapping sessions in the same room -> exactly one pair
-3. Back-to-back sessions (09:00-10:00 and 10:00-11:00) -> no pair
-4. Each clashing pair appears only once (A-B, not also B-A)
+const test = require('node:test');
+const assert = require('node:assert');
+const { findClashes } = require('../src/findClashes');
+
+const s = (id, start, end) => ({ id, room: 'R1', day: 'Mon', start, end });
+
+test('no sessions -> empty list', () => {
+  assert.deepStrictEqual(findClashes([]), []);
+});
+
+test('overlapping sessions in same room -> exactly one pair', () => {
+  const a = s('A', 540, 630), b = s('B', 600, 660);
+  assert.strictEqual(findClashes([a, b]).length, 1);
+});
+
+test('back-to-back sessions -> no pair', () => {
+  assert.deepStrictEqual(findClashes([s('A', 540, 600), s('B', 600, 660)]), []);
+});
+
+test('each clashing pair appears only once', () => {
+  const a = s('A', 540, 630), b = s('B', 600, 660);
+  const pairs = findClashes([a, b]);
+  assert.strictEqual(pairs.length, 1);
+  assert.deepStrictEqual(pairs[0], [a, b]);
+});
