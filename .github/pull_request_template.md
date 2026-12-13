@@ -3,5 +3,5 @@
 ## How I tested it
 
 ## AI use
-AI: <tool> generated <what>;
-changed: <what you changed, or "no changes">
+AI: ChatGPT generated findClashes() and its 4 tests;
+changed: started the inner loop at i + 1 and fixed the import to use require.
